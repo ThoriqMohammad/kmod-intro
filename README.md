@@ -13,3 +13,11 @@ make
 sudo insmod hello.ko
 dmesg | tail
 sudo rmmod hello
+``` 
+
+## Module Parameters (param.c)
+```bash
+sudo insmod param.ko nama="Thoriq" jumlah=3
+dmesg | tail
+sudo rmmod param
+```
