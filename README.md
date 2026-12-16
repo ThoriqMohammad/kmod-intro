@@ -13,7 +13,7 @@ make
 sudo insmod hello.ko
 dmesg | tail
 sudo rmmod hello
-``` 
+```
 
 ## Module Parameters (param.c)
 ```bash
@@ -26,3 +26,14 @@ sudo rmmod param
 ```bash
 make KDIR=/usr/src/linux-headers-$(uname -r)
 modinfo ./param.ko
+```
+
+`modinfo` shows the module parameters:
+```
+parm:           nama:Nama yang mau disapa (charp)
+parm:           jumlah:Berapa kali menyapa (int)
+```
+
+Note: a `.ko` only loads on a kernel matching its `vermagic`.
+It will not `insmod` in GitHub Codespaces, where the running
+kernel differs from the headers used to build it.
