@@ -21,3 +21,8 @@ sudo insmod param.ko nama="Thoriq" jumlah=3
 dmesg | tail
 sudo rmmod param
 ```
+
+## Build with specific kernel headers
+```bash
+make KDIR=/usr/src/linux-headers-$(uname -r)
+modinfo ./param.ko
